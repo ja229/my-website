@@ -523,7 +523,7 @@ function resetFilters() {
 
 function openProduct(id) {
   selectedProduct = products.find(p => p.id === id);
-  selectedAmount = selectedProduct.amounts[1];
+  selectedAmount = selectedProduct.amounts[0];
   document.getElementById("modalTitle").textContent = selectedProduct.name;
   renderAmounts();
   document.getElementById("productModal").classList.add("open");
@@ -587,4 +587,3 @@ function checkout() {
 }
 
 renderProducts();
-
