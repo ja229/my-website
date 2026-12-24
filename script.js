@@ -87,7 +87,7 @@ const products = new Array(
     sub: "",
     range: "$29.99",
     rating: "5 ★",
-    amounts: new Array(29.99),
+    amounts: Array.of(29.99),
     bg: "linear-gradient(180deg, #38bdf8 0%, #7dd3fc 58%, #4ade80 58%, #16a34a 70%, #78350f 70%, #451a03 100%)",
     html: `<div style="text-align:center;width:100%;">
       <div style="display:inline-block;background:#262626;color:#f8fafc;padding:7px 14px;border-radius:6px;border-bottom:4px solid #0a0a0a;font-weight:900;font-size:1.25rem;letter-spacing:2px;box-shadow:0 8px 18px rgba(0,0,0,0.45);">
