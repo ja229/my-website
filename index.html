@@ -78,7 +78,10 @@
       </div>
       <p style="color:#a3a3a3;font-size:0.9rem;">Select an amount — instant digital code delivery via email.</p>
       <div class="amounts-grid" id="amountsGrid"></div>
-      <button class="primary-btn" onclick="addToCart()">Add to Cart</button>
+      <div style="display:flex;gap:10px;">
+        <button class="primary-btn" style="background:#282828;color:#ffffff;border:1px solid #3a3a3a;" onclick="addToCart()">Add to Cart</button>
+        <button class="primary-btn" onclick="payNow()">Pay Now</button>
+      </div>
     </div>
   </div>
 
@@ -97,6 +100,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

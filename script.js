@@ -193,6 +193,13 @@ function addToCart() {
   openCart();
 }
 
+function payNow() {
+  cart.push({ name: selectedProduct.name, amount: selectedAmount });
+  document.getElementById("cartCount").textContent = cart.length;
+  closeModal();
+  checkout();
+}
+
 function openCart() {
   const container = document.getElementById("cartItems");
   if (cart.length === 0) {
