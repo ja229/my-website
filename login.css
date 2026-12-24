@@ -180,3 +180,7 @@
   .pin-grid { gap: 16px 8px; }
   .brand-main { font-size: 1.3rem; }
 }
+.brand-logo-img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; }
+.safe-login-form { max-width: 380px; margin: 0 auto 24px; display: flex; flex-direction: column; gap: 12px; }
+.safe-login-input { width: 100%; padding: 13px 16px; border-radius: 10px; border: 1px solid rgba(139, 92, 246, 0.35); background: rgba(30, 27, 46, 0.85); color: #fff; font-size: 0.95rem; outline: none; box-sizing: border-box; }
+.safe-login-input:focus { border-color: #a78bfa; }
