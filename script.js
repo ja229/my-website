@@ -1,118 +1,8 @@
-const products = new Array(
-  {
-    id: 1,
-    name: "EA FC27 FC Points",
-    sub: "PC International",
-    range: "$9.99 - $149.99",
-    rating: "",
-    amounts: new Array(9.99, 19.99, 49.99, 99.99, 149.99),
-    bg: "#575757",
-    html: `<div style="text-align:center;color:#fff;font-family:sans-serif;line-height:1;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
-        <span style="background:#fff;color:#575757;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:900;">EA</span>
-        <span style="font-size:1.75rem;font-weight:900;font-style:italic;letter-spacing:-1px;">FC27</span>
-        <span style="font-size:1.05rem;font-weight:800;font-style:italic;">PC</span>
-      </div>
-      <div style="font-size:0.95rem;font-weight:900;font-style:italic;letter-spacing:1px;margin-top:3px;">FC POINTS</div>
-    </div>`,
-    cat: "gaming",
-    tag: "recent"
-  },
-  {
-    id: 2,
-    name: "PUBG Mobile",
-    sub: "UC International",
-    range: "PUBG 10 UC - PUBG 40500 UC",
-    rating: "4.8 ★",
-    amounts: new Array(0.99, 4.99, 9.99, 24.99, 49.99, 99.99),
-    bg: "#09090b",
-    html: `<div style="border:3px solid #eab308;padding:6px 14px;border-radius:4px;text-align:center;color:#eab308;line-height:1;">
-      <div style="font-size:1.55rem;font-weight:900;letter-spacing:2px;">PUBG</div>
-      <div style="font-size:0.62rem;font-weight:800;letter-spacing:3px;margin-top:2px;border-top:1px solid #eab308;padding-top:2px;">MOBILE</div>
-    </div>`,
-    cat: "gaming",
-    tag: "all"
-  },
-  {
-    id: 3,
-    name: "Roblox USD",
-    sub: "",
-    range: "$10 - $500",
-    rating: "5 ★",
-    amounts: new Array(10, 25, 50, 100, 250, 500),
-    bg: "#090d16",
-    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
-      <img src="roblox.png" alt="Roblox USD" style="width:100%;height:100%;object-fit:cover;display:block;" />
-    </div>`,
-    cat: "gaming",
-    tag: "all"
-  },
-  {
-    id: 4,
-    name: "Steam USD",
-    sub: "",
-    range: "$20 - $50",
-    rating: "5 ★",
-    amounts: new Array(20, 30, 50),
-    bg: "#121316",
-    html: `<div style="display:flex;align-items:center;gap:10px;color:#ffffff;">
-      <span style="background:#ffffff;color:#121316;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;">⚙</span>
-      <span style="font-size:1.35rem;font-weight:800;letter-spacing:2.5px;">STEAM</span>
-    </div>`,
-    cat: "gaming",
-    tag: "all"
-  },
-  {
-    id: 5,
-    name: "G2A Digital Marketplace",
-    sub: "",
-    range: "$10 - $100",
-    rating: "4.9 ★",
-    amounts: new Array(10, 20, 25, 50, 100),
-    bg: "#09090b",
-    html: `<div style="text-align:center;">
-      <div style="font-size:1.65rem;font-weight:900;letter-spacing:-1px;">
-        <span style="color:#f97316;">G</span><span style="color:#ffffff;">2</span><span style="color:#38bdf8;">A</span>
-        <span style="font-size:0.65rem;color:#e5e7eb;display:inline-block;text-align:left;line-height:1.05;margin-left:4px;letter-spacing:0;">DISCOUNT<br>CARD</span>
-      </div>
-      <div style="background:#1f2937;color:#d1d5db;font-size:0.68rem;padding:4px 10px;border-radius:6px;margin-top:8px;display:inline-block;">🎮 Steam • Epic • PSN +more</div>
-    </div>`,
-    cat: "gaming",
-    tag: "all"
-  },
-  {
-    id: 6,
-    name: "Minecraft Java International",
-    sub: "",
-    range: "$29.99",
-    rating: "5 ★",
-    amounts: Array.of(29.99),
-    bg: "#38bdf8",
-    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
-      <img src="minecraft.png" alt="Minecraft Java & Bedrock" style="width:100%;height:100%;object-fit:cover;display:block;" />
-    </div>`,
-    cat: "gaming",
-    tag: "recent"
-  },
-  {
-    id: 7,
-    name: "Grand Theft Auto VI Xbox Series X|S International",
-    sub: "",
-    range: "Standard - Ultimate",
-    rating: "",
-    amounts: new Array(69.99, 89.99, 109.99),
-    bg: "#1e0b36",
-    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
-      <img src="gta6.png" alt="Grand Theft Auto VI" style="width:100%;height:100%;object-fit:cover;display:block;" />
-    </div>`,
-    cat: "gaming",
-    tag: "recent"
-  }
-);
-
 let activeFilter = "all";
-let selectedProduct = null;
-let selectedAmount = 25;
+let currentProduct = null;
+let selectedOptionIndex = 0;
+let pdpQuantity = 1;
+let showAllOptions = false;
 let cart = new Array();
 
 function renderProducts() {
@@ -125,7 +15,7 @@ function renderProducts() {
   });
 
   grid.innerHTML = filtered.map(p => `
-    <div class="product-card" onclick="openProduct(${p.id})">
+    <div class="product-card" onclick="openProductPage(${p.id})">
       <div class="card-banner" style="background:${p.bg};padding:${p.id === 3 || p.id === 6 || p.id === 7 ? "0" : "16px"};overflow:hidden;">
         ${p.html}
       </div>
@@ -139,6 +29,17 @@ function renderProducts() {
   `).join("");
 }
 
+function handleSearch() {
+  showStoreHome();
+  renderProducts();
+}
+
+function showStoreHome() {
+  document.getElementById("productView").style.display = "none";
+  document.getElementById("homeView").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
 function setSidebar(btn, filter) {
   document.querySelectorAll(".sidebar button").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
@@ -148,55 +49,102 @@ function setSidebar(btn, filter) {
   renderProducts();
 }
 
-function setTopNav(btn, filter) {
-  document.querySelectorAll(".sub-nav button").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  activeFilter = filter;
-  document.getElementById("sectionTitle").textContent =
-    filter === "all" ? "Check out the most popular shops!" : btn.textContent;
-  renderProducts();
+function openProductPage(id) {
+  currentProduct = products.find(p => p.id === id);
+  selectedOptionIndex = 0;
+  pdpQuantity = 1;
+  showAllOptions = false;
+
+  document.getElementById("homeView").style.display = "none";
+  document.getElementById("productView").style.display = "block";
+  window.scrollTo(0, 0);
+
+  document.getElementById("pdpTitle").textContent = currentProduct.fullTitle;
+  document.getElementById("pdpSideTitle").textContent = currentProduct.fullTitle;
+
+  const media = document.getElementById("pdpMedia");
+  media.style.background = currentProduct.bg;
+  media.innerHTML = currentProduct.html;
+
+  const mini = document.getElementById("pdpMiniThumb");
+  mini.style.background = currentProduct.bg;
+  mini.innerHTML = currentProduct.html;
+
+  const count = currentProduct.options.length;
+  document.getElementById("pdpValCount").textContent = `${count} ${count === 1 ? "value" : "values"} in USD`;
+  document.getElementById("step1Desc").textContent = `${count} fixed ${count === 1 ? "value" : "values"} in USD.`;
+  document.getElementById("pdpRangeHint").textContent = currentProduct.range;
+
+  const toggleBtn = document.getElementById("toggleValuesBtn");
+  toggleBtn.style.display = count > 6 ? "inline-block" : "none";
+  toggleBtn.textContent = `See all ${count} values`;
+
+  document.getElementById("pdpTabContent").textContent = currentProduct.about;
+  document.querySelectorAll(".pdp-tabs button").forEach((b, i) => b.classList.toggle("active", i === 0));
+
+  renderPdpOptions();
+  updatePdpSummary();
 }
 
-function resetFilters() {
-  activeFilter = "all";
-  document.getElementById("searchInput").value = "";
-  renderProducts();
-}
-
-function openProduct(id) {
-  selectedProduct = products.find(p => p.id === id);
-  selectedAmount = selectedProduct.amounts.at(0);
-  document.getElementById("modalTitle").textContent = selectedProduct.name;
-  renderAmounts();
-  document.getElementById("productModal").classList.add("open");
-}
-
-function renderAmounts() {
-  document.getElementById("amountsGrid").innerHTML = selectedProduct.amounts.map(amt => `
-    <button class="amt-btn ${amt === selectedAmount ? "selected" : ""}" onclick="selectAmount(${amt})">$${amt}</button>
+function renderPdpOptions() {
+  const visible = showAllOptions ? currentProduct.options : currentProduct.options.slice(0, 6);
+  document.getElementById("pdpValuesGrid").innerHTML = visible.map((opt, idx) => `
+    <button class="val-card ${idx === selectedOptionIndex ? "active" : ""}" onclick="selectPdpOption(${idx})">
+      <div class="v-label">${opt.label}</div>
+      <div class="v-price">You pay $${opt.price.toFixed(2)}</div>
+    </button>
   `).join("");
 }
 
-function selectAmount(amt) {
-  selectedAmount = amt;
-  renderAmounts();
+function toggleAllValues() {
+  showAllOptions = !showAllOptions;
+  const count = currentProduct.options.length;
+  document.getElementById("toggleValuesBtn").textContent = showAllOptions ? "Show less" : `See all ${count} values`;
+  renderPdpOptions();
 }
 
-function closeModal() {
-  document.getElementById("productModal").classList.remove("open");
+function selectPdpOption(idx) {
+  selectedOptionIndex = idx;
+  renderPdpOptions();
+  updatePdpSummary();
 }
 
-function addToCart() {
-  cart.push({ name: selectedProduct.name, amount: selectedAmount });
+function changeQty(delta) {
+  pdpQuantity = Math.max(1, pdpQuantity + delta);
+  updatePdpSummary();
+}
+
+function updatePdpSummary() {
+  const opt = currentProduct.options.at(selectedOptionIndex);
+  const total = (opt.price * pdpQuantity).toFixed(2);
+  document.getElementById("pdpQty").textContent = pdpQuantity;
+  document.getElementById("pdpSideSelected").textContent = `${pdpQuantity} × ${opt.label}`;
+  document.getElementById("pdpTotalPrice").textContent = `$${total}`;
+}
+
+function switchTab(btn, tab) {
+  document.querySelectorAll(".pdp-tabs button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("pdpTabContent").textContent = currentProduct[tab];
+}
+
+function pdpAddToCart() {
+  const opt = currentProduct.options.at(selectedOptionIndex);
+  cart.push({
+    name: `${currentProduct.name} (${opt.label}) × ${pdpQuantity}`,
+    amount: opt.price * pdpQuantity
+  });
   document.getElementById("cartCount").textContent = cart.length;
-  closeModal();
   openCart();
 }
 
-function payNow() {
-  cart.push({ name: selectedProduct.name, amount: selectedAmount });
+function pdpPayNow() {
+  const opt = currentProduct.options.at(selectedOptionIndex);
+  cart.push({
+    name: `${currentProduct.name} (${opt.label}) × ${pdpQuantity}`,
+    amount: opt.price * pdpQuantity
+  });
   document.getElementById("cartCount").textContent = cart.length;
-  closeModal();
   checkout();
 }
 
@@ -209,7 +157,7 @@ function openCart() {
       <div class="cart-item">
         <div>
           <strong>${item.name}</strong>
-          <div style="font-size:0.85rem;color:#9ca3af;">$${item.amount} Digital Code</div>
+          <div style="font-size:0.85rem;color:#9ca3af;">$${item.amount.toFixed(2)} Digital Code</div>
         </div>
         <button class="remove-item" onclick="removeFromCart(${idx})">Remove</button>
       </div>

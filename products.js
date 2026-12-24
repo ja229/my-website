@@ -1,0 +1,153 @@
+const products = new Array(
+  {
+    id: 1,
+    name: "EA FC27 FC Points",
+    fullTitle: "EA FC27 FC Points PC International",
+    sub: "PC International",
+    range: "$9.99 - $149.99",
+    rating: "",
+    options: new Array(
+      { label: "1050 FC Points", price: 9.99 },
+      { label: "2800 FC Points", price: 24.99 },
+      { label: "5900 FC Points", price: 49.99 },
+      { label: "12000 FC Points", price: 99.99 },
+      { label: "18500 FC Points", price: 149.99 }
+    ),
+    about: "Top up your EA SPORTS FC 27 Ultimate Team balance instantly on PC. Use FC Points to open packs, enter Ultimate Draft, and build your dream squad.",
+    redeem: "Open the EA App on PC -> Click your profile -> Redeem Code -> Enter the digital key delivered to your email.",
+    terms: "Valid for PC (EA App) international accounts. Digital codes are non-refundable once delivered.",
+    bg: "#575757",
+    html: `<div style="text-align:center;color:#fff;font-family:sans-serif;line-height:1;"><div style="display:flex;align-items:center;justify-content:center;gap:6px;"><span style="background:#fff;color:#575757;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:900;">EA</span><span style="font-size:1.75rem;font-weight:900;font-style:italic;letter-spacing:-1px;">FC27</span><span style="font-size:1.05rem;font-weight:800;font-style:italic;">PC</span></div><div style="font-size:0.95rem;font-weight:900;font-style:italic;letter-spacing:1px;margin-top:3px;">FC POINTS</div></div>`,
+    cat: "gaming",
+    tag: "recent"
+  },
+  {
+    id: 2,
+    name: "PUBG Mobile",
+    fullTitle: "PUBG Mobile UC Global",
+    sub: "UC International",
+    range: "PUBG 10 UC - PUBG 40500 UC",
+    rating: "4.8 ★",
+    options: new Array(
+      { label: "PUBG Mobile 10 UC", price: 0.17 },
+      { label: "60 UC", price: 0.91 },
+      { label: "300+25 UC", price: 4.54 },
+      { label: "600+60 UC", price: 9.08 },
+      { label: "1500+300 UC", price: 22.70 },
+      { label: "3000+850 UC", price: 45.88 },
+      { label: "6000+2100 UC", price: 89.99 },
+      { label: "12000+4200 UC", price: 179.99 },
+      { label: "18000+6300 UC", price: 269.99 },
+      { label: "24000+8400 UC", price: 359.99 },
+      { label: "30000+10500 UC", price: 449.99 }
+    ),
+    about: "PUBG is a player versus player shooter game in which up to one hundred players fight in a battle royale, a type of large scale last man standing death match where players fight to remain the last alive. Players can choose to enter the match solo, duo, or with a small team of up to four people.",
+    redeem: "Visit Midasbuy PUBG Mobile Redeem -> Enter your Player ID -> Paste the UC voucher code sent to your email -> Click OK.",
+    terms: "Global UC voucher works worldwide (excluding Japan, Korea, Taiwan, and Vietnam servers).",
+    bg: "#09090b",
+    html: `<div style="border:3px solid #eab308;padding:6px 14px;border-radius:4px;text-align:center;color:#eab308;line-height:1;"><div style="font-size:1.55rem;font-weight:900;letter-spacing:2px;">PUBG</div><div style="font-size:0.62rem;font-weight:800;letter-spacing:3px;margin-top:2px;border-top:1px solid #eab308;padding-top:2px;">MOBILE</div></div>`,
+    cat: "gaming",
+    tag: "all"
+  },
+  {
+    id: 3,
+    name: "Roblox USD",
+    fullTitle: "Roblox Digital Gift Card USD",
+    sub: "",
+    range: "$10 - $500",
+    rating: "5 ★",
+    options: new Array(
+      { label: "$10 Roblox Card", price: 10.00 },
+      { label: "$25 Roblox Card", price: 25.00 },
+      { label: "$50 Roblox Card", price: 50.00 },
+      { label: "$100 Roblox Card", price: 100.00 },
+      { label: "$250 Roblox Card", price: 250.00 },
+      { label: "$500 Roblox Card", price: 500.00 }
+    ),
+    about: "Redeem your Roblox Gift Card for Robux or a Roblox Premium subscription to unlock thousands of community-created experiences and avatar items.",
+    redeem: "Log into your account at https://roblox.com -> Enter your PIN from email -> Click Redeem.",
+    terms: "Redeemable on USD Roblox accounts. Digital delivery via email.",
+    bg: "#090d16",
+    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;"><img src="roblox.png" alt="Roblox USD" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>`,
+    cat: "gaming",
+    tag: "all"
+  },
+  {
+    id: 4,
+    name: "Steam USD",
+    fullTitle: "Steam Wallet Gift Card USD",
+    sub: "",
+    range: "$20 - $50",
+    rating: "5 ★",
+    options: new Array(
+      { label: "$20 Steam Wallet", price: 20.00 },
+      { label: "$30 Steam Wallet", price: 30.00 },
+      { label: "$50 Steam Wallet", price: 50.00 }
+    ),
+    about: "Add funds directly to your Steam Wallet to buy PC games, DLC, in-game items, and software on the Steam Store.",
+    redeem: "Open Steam -> Games -> Redeem a Steam Wallet Code -> Enter your key.",
+    terms: "Requires a USD Steam account. Non-refundable after code reveal.",
+    bg: "#121316",
+    html: `<div style="display:flex;align-items:center;gap:10px;color:#ffffff;"><span style="background:#ffffff;color:#121316;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;">⚙</span><span style="font-size:1.35rem;font-weight:800;letter-spacing:2.5px;">STEAM</span></div>`,
+    cat: "gaming",
+    tag: "all"
+  },
+  {
+    id: 5,
+    name: "G2A Digital Marketplace",
+    fullTitle: "G2A Gift Card Global",
+    sub: "",
+    range: "$10 - $100",
+    rating: "4.9 ★",
+    options: new Array(
+      { label: "$10 G2A Card", price: 10.00 },
+      { label: "$20 G2A Card", price: 20.00 },
+      { label: "$25 G2A Card", price: 25.00 },
+      { label: "$50 G2A Card", price: 50.00 },
+      { label: "$100 G2A Card", price: 100.00 }
+    ),
+    about: "Use G2A Gift Cards to shop thousands of discounted game keys, subscriptions, and software across Steam, Epic, PSN, and Xbox.",
+    redeem: "Sign in at G2A.com -> Go to G2A Gift Cards -> Enter your voucher code.",
+    terms: "Valid globally on G2A marketplace.",
+    bg: "#09090b",
+    html: `<div style="text-align:center;"><div style="font-size:1.65rem;font-weight:900;letter-spacing:-1px;"><span style="color:#f97316;">G</span><span style="color:#ffffff;">2</span><span style="color:#38bdf8;">A</span><span style="font-size:0.65rem;color:#e5e7eb;display:inline-block;text-align:left;line-height:1.05;margin-left:4px;letter-spacing:0;">DISCOUNT<br>CARD</span></div><div style="background:#1f2937;color:#d1d5db;font-size:0.68rem;padding:4px 10px;border-radius:6px;margin-top:8px;display:inline-block;">🎮 Steam • Epic • PSN +more</div></div>`,
+    cat: "gaming",
+    tag: "all"
+  },
+  {
+    id: 6,
+    name: "Minecraft Java International",
+    fullTitle: "Minecraft Java & Bedrock Edition International",
+    sub: "",
+    range: "$29.99",
+    rating: "5 ★",
+    options: Array.of({ label: "Java & Bedrock Key", price: 29.99 }),
+    about: "Explore infinite worlds and build everything from the simplest of homes to the grandest of castles. Includes both Minecraft: Java Edition and Bedrock Edition for PC.",
+    redeem: "Log in at minecraft.net/redeem -> Enter your 25-character code -> Download the Minecraft Launcher.",
+    terms: "Region-free global activation key for PC.",
+    bg: "#38bdf8",
+    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;"><img src="minecraft.png" alt="Minecraft Java & Bedrock" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>`,
+    cat: "gaming",
+    tag: "recent"
+  },
+  {
+    id: 7,
+    name: "Grand Theft Auto VI Xbox Series X|S International",
+    fullTitle: "Grand Theft Auto VI Xbox Series X|S International",
+    sub: "",
+    range: "Standard - Ultimate",
+    rating: "",
+    options: new Array(
+      { label: "Standard Edition", price: 69.99 },
+      { label: "Deluxe Edition", price: 89.99 },
+      { label: "Ultimate Edition", price: 109.99 }
+    ),
+    about: "Head back to Vice City and the state of Leonida in the biggest, most immersive evolution of the Grand Theft Auto series yet on Xbox Series X|S.",
+    redeem: "Sign in on your Xbox Series X|S or https://microsoft.com -> Enter your 25-digit digital code.",
+    terms: "Digital key for Xbox Series X|S consoles.",
+    bg: "#1e0b36",
+    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;"><img src="gta6.png" alt="Grand Theft Auto VI" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>`,
+    cat: "gaming",
+    tag: "recent"
+  }
+);
