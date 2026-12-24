@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ExtraStock — Digital Gift Cards & Top-ups</title>
+  <title>ExtraStock — Digital Gift Cards with Crypto</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -14,7 +14,7 @@
         <a href="#" class="logo" onclick="resetFilters()">Extra<span>Stock</span></a>
 
         <div class="search-box">
-          <input type="text" id="searchInput" placeholder="Search for Gift Cards, eSIMs, Top-ups..." oninput="renderProducts()" />
+          <input type="text" id="searchInput" placeholder="Search for Gift Cards..." oninput="renderProducts()" />
           <span class="search-icon">🔍</span>
         </div>
 
@@ -28,9 +28,6 @@
 
       <nav class="sub-nav">
         <button class="active" onclick="setTopNav(this, 'all')">Gift Cards</button>
-        <button onclick="setTopNav(this, 'esims')">eSIMs</button>
-        <button onclick="setTopNav(this, 'refills')">Phone Refills</button>
-        <button onclick="setTopNav(this, 'payment')">Payment Cards</button>
       </nav>
     </div>
   </header>
@@ -38,25 +35,19 @@
   <section class="hero-wrapper">
     <div class="container hero">
       <div>
-        <h1>Buy gift cards with card, Apple Pay or Google Pay</h1>
-        <p>Pick a gift card, choose your amount and pay at checkout with Visa, Mastercard, Apple Pay or Google Pay. Your code arrives by email within minutes.</p>
-        <div class="pay-badges">
-          <span class="pay-pill"> Pay</span>
-          <span class="pay-pill">G Pay</span>
-          <span class="pay-pill" style="color:#1a1f71;font-style:italic;">VISA</span>
-          <span class="pay-pill mc"><span class="mc-dots"><span></span><span></span></span></span>
-        </div>
+        <h1>Buy gift cards instantly with Crypto</h1>
+        <p>Pick a gift card, choose your amount and pay at checkout with Bitcoin, USDT, Ethereum, Solana or Litecoin. Your code arrives by email within minutes.</p>
       </div>
 
       <div class="hero-graphic">
         <div class="graphic-row">
-          <div class="mini-card visa">VISA</div>
-          <div class="mini-card"><span class="mc-dots" style="transform:scale(1.8);"><span></span><span></span></span></div>
-          <div class="mini-card amex">AMEX</div>
+          <div class="mini-card" style="background:#f7931a;color:#ffffff;">₿ BTC</div>
+          <div class="mini-card" style="background:#26a17b;color:#ffffff;">₮ USDT</div>
+          <div class="mini-card" style="background:#627eea;color:#ffffff;">♦ ETH</div>
         </div>
         <div class="graphic-row">
-          <div class="mini-card">G Pay</div>
-          <div class="mini-card"> Pay</div>
+          <div class="mini-card" style="background:#141414;color:#14f195;">◎ SOL</div>
+          <div class="mini-card" style="background:#345d9d;color:#ffffff;">Ł LTC</div>
         </div>
       </div>
     </div>
@@ -109,4 +100,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-
