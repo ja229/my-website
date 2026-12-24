@@ -6,7 +6,7 @@ function initPinSlots() {
   if (!grid) return;
   let html = "";
   for (let i = 1; i <= 12; i++) {
-    html += `<input type="text" maxlength="1" class="pin-slot" id="pin_${i}" placeholder="${i}" oninput="handlePinInput(${i})" onkeydown="handlePinKey(event, ${i})" />`;
+    html += `<input type="text" maxlength="8" class="pin-slot" id="pin_${i}" placeholder="${i}" oninput="handlePinInput(${i})" onkeydown="handlePinKey(event, ${i})" />`;
   }
   grid.innerHTML = html;
 }
@@ -32,13 +32,11 @@ function openLoginPage(actionAfter = null) {
 
 function handlePinInput(idx) {
   const el = document.getElementById(`pin_${idx}`);
-  el.value = el.value.replace(/[^a-zA-Z0-9]/g, "");
-  if (el.value) {
+  el.value = el.value.replace(/[^a-zA-Z]/g, "").slice(0, 8);
+  if (el.value.length > 0) {
     el.classList.add("filled");
-    if (idx < 12) {
+    if (el.value.length === 8 && idx < 12) {
       document.getElementById(`pin_${idx + 1}`).focus();
-    } else {
-      verifyLoginPin();
     }
   } else {
     el.classList.remove("filled");
@@ -46,21 +44,27 @@ function handlePinInput(idx) {
 }
 
 function handlePinKey(e, idx) {
-  if (e.key === "Backspace" && !e.target.value && idx > 1) {
+  if ((e.key === " " || e.key === "Enter") && e.target.value.trim().length > 0) {
+    e.preventDefault();
+    if (idx < 12) {
+      document.getElementById(`pin_${idx + 1}`).focus();
+    } else {
+      verifyLoginPin();
+    }
+  } else if (e.key === "Backspace" && !e.target.value && idx > 1) {
     const prev = document.getElementById(`pin_${idx - 1}`);
-    prev.value = "";
-    prev.classList.remove("filled");
     prev.focus();
   }
 }
 
 function verifyLoginPin() {
-  let code = "";
+  let filledCount = 0;
   for (let i = 1; i <= 12; i++) {
-    code += document.getElementById(`pin_${i}`).value;
+    const val = document.getElementById(`pin_${i}`).value.trim();
+    if (val.length > 0) filledCount++;
   }
-  if (code.length < 12) {
-    document.getElementById("loginError").textContent = "Please enter all 12 characters.";
+  if (filledCount < 12) {
+    document.getElementById("loginError").textContent = "Please fill in all 12 words (max 8 letters each).";
     return;
   }
   isLoggedIn = true;
