@@ -35,7 +35,7 @@ function handleSearch() {
 }
 
 function showStoreHome() {
-  document.getElementById("productView").style.display = "none"; document.getElementById("checkoutView").style.display = "none"; document.getElementById("awaitingView").style.display = "none";
+  document.getElementById("productView").style.display = "none"; document.getElementById("checkoutView").style.display = "none"; document.getElementById("awaitingView").style.display = "none"; if(document.getElementById("loginView")) document.getElementById("loginView").style.display = "none";
   document.getElementById("homeView").style.display = "block";
   window.scrollTo(0, 0);
 }
@@ -129,6 +129,7 @@ function switchTab(btn, tab) {
 }
 
 function pdpAddToCart() {
+  if (!isLoggedIn) return openLoginPage("cart");
   const opt = currentProduct.options.at(selectedOptionIndex);
   cart.push({
     name: `${currentProduct.name} (${opt.label}) × ${pdpQuantity}`,
@@ -139,6 +140,7 @@ function pdpAddToCart() {
 }
 
 function pdpPayNow() {
+  if (!isLoggedIn) return openLoginPage("pay");
   const opt = currentProduct.options.at(selectedOptionIndex);
   cart.push({
     name: `${currentProduct.name} (${opt.label}) × ${pdpQuantity}`,

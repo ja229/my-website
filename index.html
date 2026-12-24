@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ExtraStock — Digital Gift Cards with Crypto</title>
-  <link rel="stylesheet" href="style.css?v=22" />
-  <link rel="stylesheet" href="pdp.css?v=22" />
-  <link rel="stylesheet" href="checkout.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="pdp.css?v=23" />
+  <link rel="stylesheet" href="checkout.css?v=23" />
+  <link rel="stylesheet" href="login.css?v=23" />
 </head>
 <body>
 
@@ -21,7 +22,7 @@
         <div class="top-actions">
           <button class="nav-btn" onclick="alert('Support: Contact us anytime for instant order help.')">❓ Help</button>
           <button class="nav-btn">🇺🇸 EN / USD</button>
-          <button class="nav-btn" onclick="alert('Customer login coming soon!')">👤 Login</button>
+          <button class="nav-btn" id="navLoginBtn" onclick="handleNavLoginClick()">👤 Login</button>
           <button class="nav-btn" onclick="openCart()">🛒 Cart <span class="cart-badge" id="cartCount">0</span></button>
         </div>
       </div>
@@ -338,8 +339,28 @@
     </div>
   </div>
 
-  <script src="products.js?v=22"></script>
-  <script src="script.js?v=22"></script>
-  <script src="checkout.js?v=22"></script>
+  <script src="products.js?v=23"></script>
+  <script src="script.js?v=23"></script>
+  <script src="checkout.js?v=23"></script>
+  <div id="loginView" class="login-screen" style="display:none;">
+    <div class="login-box">
+      <div class="login-title">Enter your 12-digit access code</div>
+      <div class="login-sub">Sign in to add items to your cart or complete your purchase</div>
+      <div class="pin-grid" id="pinGrid"></div>
+      <div class="login-error" id="loginError"></div>
+      <div class="login-actions-row">
+        <button class="login-circle-btn" onclick="alert('Enter any 12-character access code to unlock your ExtraStock session.')">
+          <div class="login-circle-icon">?</div>
+          <span>Help</span>
+        </button>
+        <button class="login-circle-btn" onclick="showStoreHome()">
+          <div class="login-circle-icon">⏻</div>
+          <span>Quit</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js?v=23"></script>
 </body>
 </html>
