@@ -88,12 +88,9 @@ const products = new Array(
     range: "$29.99",
     rating: "5 ★",
     amounts: Array.of(29.99),
-    bg: "linear-gradient(180deg, #38bdf8 0%, #7dd3fc 58%, #4ade80 58%, #16a34a 70%, #78350f 70%, #451a03 100%)",
-    html: `<div style="text-align:center;width:100%;">
-      <div style="display:inline-block;background:#262626;color:#f8fafc;padding:7px 14px;border-radius:6px;border-bottom:4px solid #0a0a0a;font-weight:900;font-size:1.25rem;letter-spacing:2px;box-shadow:0 8px 18px rgba(0,0,0,0.45);">
-        MINECRAFT
-      </div>
-      <div style="font-size:0.7rem;font-weight:800;color:#fef08a;text-shadow:0 1px 4px #000;margin-top:8px;letter-spacing:1px;">JAVA EDITION</div>
+    bg: "#16a34a",
+    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
+      <img src="minecraft.jpg" alt="Minecraft Java & Bedrock" style="width:100%;height:100%;object-fit:cover;display:block;" />
     </div>`,
     cat: "gaming",
     tag: "recent"
@@ -131,7 +128,7 @@ function renderProducts() {
 
   grid.innerHTML = filtered.map(p => `
     <div class="product-card" onclick="openProduct(${p.id})">
-      <div class="card-banner" style="background:${p.bg};padding:${p.id === 3 || p.id === 7 ? "0" : "16px"};overflow:hidden;">
+      <div class="card-banner" style="background:${p.bg};padding:${p.id === 3 || p.id === 6 || p.id === 7 ? "0" : "16px"};overflow:hidden;">
         ${p.html}
       </div>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
