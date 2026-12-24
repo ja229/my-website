@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ExtraStock — Digital Gift Cards with Crypto</title>
-  <link rel="stylesheet" href="style.css?v=26" />
-  <link rel="stylesheet" href="pdp.css?v=26" />
-  <link rel="stylesheet" href="checkout.css?v=26" />
-  <link rel="stylesheet" href="login.css?v=26" />
+  <link rel="stylesheet" href="style.css?v=27" />
+  <link rel="stylesheet" href="pdp.css?v=27" />
+  <link rel="stylesheet" href="checkout.css?v=27" />
+  <link rel="stylesheet" href="login.css?v=27" />
 </head>
 <body>
 
@@ -339,9 +339,9 @@
     </div>
   </div>
 
-  <script src="products.js?v=26"></script>
-  <script src="script.js?v=26"></script>
-  <script src="checkout.js?v=26"></script>
+  <script src="products.js?v=27"></script>
+  <script src="script.js?v=27"></script>
+  <script src="checkout.js?v=27"></script>
   <div id="loginView" class="login-screen" style="display:none;">
     <div class="login-horizon"></div>
     <div class="login-box">
@@ -349,16 +349,13 @@
         <img src="extrastocklogo.png" alt="ExtraStock Logo" class="brand-logo-img" />
         <div class="brand-divider"></div>
         <div class="brand-text-wrap">
+          <div class="brand-kicker">SECURE ACCESS</div>
           <div class="brand-main">EXTRASTOCK</div>
         </div>
       </div>
-      <div class="login-title">Sign in to your account</div>
-      <div class="login-sub">Access your ExtraStock orders, cart, and instant gift card codes</div>
-      <form class="safe-login-form" onsubmit="event.preventDefault(); isLoggedIn = true; document.getElementById('navLoginBtn').innerHTML = '👤 Account'; showStoreHome();">
-        <input type="email" required placeholder="Email address" class="safe-login-input" />
-        <input type="password" required placeholder="Password" class="safe-login-input" />
-        <button type="submit" class="primary-btn" style="width:100%;margin-top:8px;">Sign In</button>
-      </form>
+      <div class="login-title">Enter your 12-digit access code</div>
+      <div class="login-sub">Sign in to add items to your cart or complete your purchase</div>
+      <div class="pin-grid" id="pinGrid"></div>
       <div class="login-error" id="loginError"></div>
       <div class="login-actions-row">
         <button class="login-circle-btn" onclick="alert('Enter 12 words (up to 8 letters each) to unlock your ExtraStock session.')">
@@ -373,6 +370,6 @@
     </div>
   </div>
 
-  <script src="login.js?v=26"></script>
+  <script src="login.js?v=27"></script>
 </body>
 </html>
