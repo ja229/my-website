@@ -40,10 +40,9 @@ const products = new Array(
     range: "$10 - $500",
     rating: "5 ★",
     amounts: new Array(10, 25, 50, 100, 250, 500),
-    bg: "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #090d16 100%)",
-    html: `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:12px;">
-      <div style="position:absolute;width:82px;height:82px;background:linear-gradient(145deg,#e2e8f0,#94a3b8);transform:rotate(14deg);border-radius:10px;opacity:0.92;box-shadow:0 8px 20px rgba(0,0,0,0.5);"></div>
-      <span style="position:relative;z-index:2;color:#ffffff;font-size:1.55rem;font-weight:900;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,0.85);">ROBLOX</span>
+    bg: "#090d16",
+    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
+      <img src="roblox.png" alt="Roblox USD" style="width:100%;height:100%;object-fit:cover;display:block;" />
     </div>`,
     cat: "gaming",
     tag: "all"
@@ -88,7 +87,7 @@ const products = new Array(
     range: "$29.99",
     rating: "5 ★",
     amounts: Array.of(29.99),
-    bg: "#16a34a",
+    bg: "#38bdf8",
     html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
       <img src="minecraft.png" alt="Minecraft Java & Bedrock" style="width:100%;height:100%;object-fit:cover;display:block;" />
     </div>`,
@@ -104,8 +103,7 @@ const products = new Array(
     amounts: new Array(69.99, 89.99, 109.99),
     bg: "#1e0b36",
     html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
-      <img src="gta6.png" alt="GTA VI" style="width:100%;height:100%;object-fit:cover;display:block;" />
-      <span style="position:absolute;top:10px;left:10px;background:#064e3b;color:#ecfdf5;font-size:0.72rem;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.45);">Featured</span>
+      <img src="gta6.png" alt="Grand Theft Auto VI" style="width:100%;height:100%;object-fit:cover;display:block;" />
     </div>`,
     cat: "gaming",
     tag: "recent"
