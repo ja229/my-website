@@ -1,3 +1,17 @@
+function handleNavLoginClick() {
+  const views = ['homeView', 'productView', 'checkoutView', 'awaitingView'];
+  views.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  const loginView = document.getElementById('loginView');
+  if (loginView) {
+    loginView.classList.remove('closing');
+    loginView.style.display = 'flex';
+  }
+}
+
 function handleSafeLogin(event) {
   event.preventDefault();
   const email = document.getElementById('loginEmail').value.trim();
@@ -19,7 +33,6 @@ function handleSafeLogin(event) {
 
   closeLoginWithAnimation();
 }
-
 function closeLoginWithAnimation() {
   const loginView = document.getElementById('loginView');
   if (!loginView) return;
