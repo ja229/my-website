@@ -16,7 +16,7 @@ function renderProducts() {
 
   grid.innerHTML = filtered.map(p => `
     <div class="product-card" onclick="openProductPage(${p.id})">
-      <div class="card-banner" style="background:${p.bg};padding:${p.id === 3 || p.id === 6 || p.id === 7 ? "0" : "16px"};overflow:hidden;">
+      <div class="card-banner" style="background:${p.bg};padding:${p.id === 3 || p.id === 6 || p.id === 7 || p.id === 8 ? "0" : "16px"};overflow:hidden;">
         ${p.html}
       </div>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">

@@ -1,4 +1,4 @@
-const products = new Array(
+window.products = new Array(
   {
     id: 1,
     name: "EA FC27 FC Points",
@@ -149,5 +149,22 @@ const products = new Array(
     html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;"><img src="gta6.png" alt="Grand Theft Auto VI" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>`,
     cat: "gaming",
     tag: "recent"
+  },
+  {
+    id: 8,
+    name: "Discord Nitro",
+    fullTitle: "Discord Nitro 1 Month Global",
+    sub: "1 Month",
+    range: "$3.99",
+    rating: "5 ★",
+    options: Array.of({ label: "Discord Nitro 1 Month", price: 3.99 }),
+    about: "Upgrade your Discord experience with Discord Nitro! Enjoy HD streaming, custom emojis anywhere, 2 Server Boosts, bigger file uploads up to 500MB, and custom profile themes.",
+    redeem: "Open Discord -> User Settings -> Gift Inventory -> Paste your Nitro gift link or code and click Redeem.",
+    terms: "Global digital gift link/code. Delivered instantly via email.",
+    bg: "linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #c026d3 100%)",
+    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;"><img src="nitro.png" alt="Discord Nitro" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;line-height:1;"><span style="font-size:0.75rem;font-weight:700;letter-spacing:1px;opacity:0.9;">Discord</span><span style="font-size:1.75rem;font-weight:900;font-style:italic;letter-spacing:1px;">NITRO</span></div></div>`,
+    cat: "gaming",
+    tag: "recent"
   }
 );
+
