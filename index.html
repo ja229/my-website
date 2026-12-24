@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ExtraStock — Digital Gift Cards with Crypto</title>
-  <link rel="stylesheet" href="style.css?v=15" /><link rel="stylesheet" href="pdp.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=20" />
+  <link rel="stylesheet" href="pdp.css?v=20" />
+  <link rel="stylesheet" href="checkout.css?v=20" />
 </head>
 <body>
 
@@ -12,12 +14,10 @@
     <div class="container">
       <div class="top-bar">
         <a href="#" class="logo" onclick="showStoreHome()">Extra<span>Stock</span></a>
-
         <div class="search-box">
           <input type="text" id="searchInput" placeholder="Search for Gift Cards..." oninput="handleSearch()" />
           <span class="search-icon">🔍</span>
         </div>
-
         <div class="top-actions">
           <button class="nav-btn" onclick="alert('Support: Contact us anytime for instant order help.')">❓ Help</button>
           <button class="nav-btn">🇺🇸 EN / USD</button>
@@ -25,7 +25,6 @@
           <button class="nav-btn" onclick="openCart()">🛒 Cart <span class="cart-badge" id="cartCount">0</span></button>
         </div>
       </div>
-
       <nav class="sub-nav">
         <button class="active" onclick="showStoreHome()">Gift Cards</button>
       </nav>
@@ -39,7 +38,6 @@
           <h1>Buy gift cards instantly with Crypto</h1>
           <p>Pick a gift card, choose your amount and pay at checkout with Bitcoin, USDT, Ethereum, Solana or Litecoin. Your code arrives by email within minutes.</p>
         </div>
-
         <div class="hero-graphic">
           <div class="graphic-row">
             <div class="mini-card" style="background:#f7931a;color:#ffffff;">₿ BTC</div>
@@ -61,7 +59,6 @@
           <button onclick="setSidebar(this, 'recent')">Recently Added</button>
           <button onclick="setSidebar(this, 'gaming')">Gaming</button>
         </aside>
-
         <div>
           <div class="section-header">
             <h2 id="sectionTitle">Check out the most popular shops!</h2>
@@ -76,7 +73,6 @@
     <div class="container pdp-container">
       <button class="back-btn" onclick="showStoreHome()">← Back to Gift Cards</button>
       <h1 class="pdp-title" id="pdpTitle">PUBG Mobile UC Global</h1>
-
       <div class="pdp-grid">
         <div>
           <div class="pdp-media" id="pdpMedia"></div>
@@ -85,20 +81,16 @@
             <span>⚡ Digital use</span>
           </div>
         </div>
-
         <div>
           <div class="pdp-val-header">
             <span>Choose a value</span>
             <span id="pdpValCount" style="color:#9ca3af;font-size:0.85rem;">11 values in USD</span>
           </div>
-
           <div class="pdp-values-grid" id="pdpValuesGrid"></div>
-
           <div class="pdp-val-footer">
             <button class="text-link" id="toggleValuesBtn" onclick="toggleAllValues()">See all values</button>
             <span id="pdpRangeHint" style="color:#9ca3af;font-size:0.82rem;"></span>
           </div>
-
           <div class="pdp-steps">
             <div>
               <div class="step-num">01 &nbsp;<strong>Choose a value</strong></div>
@@ -113,7 +105,6 @@
               <div class="step-desc">Sent as soon as payment confirms.</div>
             </div>
           </div>
-
           <div class="pdp-tabs">
             <button class="active" onclick="switchTab(this, 'about')">About</button>
             <button onclick="switchTab(this, 'redeem')">How to redeem</button>
@@ -121,7 +112,6 @@
           </div>
           <p class="pdp-tab-content" id="pdpTabContent"></p>
         </div>
-
         <div class="pdp-checkout-box">
           <div class="pdp-summary-row">
             <div class="pdp-mini-thumb" id="pdpMiniThumb"></div>
@@ -130,7 +120,6 @@
               <div style="font-size:0.82rem;color:#9ca3af;" id="pdpSideSelected">1 × PUBG Mobile 10 UC</div>
             </div>
           </div>
-
           <div class="pdp-qty-row">
             <span style="color:#d4d4d4;font-size:0.92rem;">Quantity</span>
             <div class="qty-controls">
@@ -139,22 +128,197 @@
               <button onclick="changeQty(1)">+</button>
             </div>
           </div>
-
           <div class="pdp-pay-row">
             <span style="color:#d4d4d4;font-size:0.95rem;">You pay</span>
             <span class="pdp-total-price" id="pdpTotalPrice">$0.17</span>
           </div>
-
           <div class="instant-pill">⚡ Instant delivery (0-24h)</div>
-
           <button class="pdp-cart-btn" onclick="pdpAddToCart()">🛒 Add to cart</button>
           <button class="pdp-buy-btn" onclick="pdpPayNow()">Pay now →</button>
-
           <div class="pdp-trust">
             <span>🛡️ Buyer protected</span>
             <span>⚡ 24/7 support</span>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+  <div id="checkoutView" style="display:none;">
+    <div class="container chk-container">
+      <button class="back-btn" onclick="openCart()">← Back to cart</button>
+      <div class="chk-header">
+        <h1>Checkout</h1>
+        <div class="chk-badges">
+          <span>🔒 256-bit SSL</span>
+          <span>⚡ Instant delivery</span>
+        </div>
+      </div>
+
+      <div class="chk-grid">
+        <div>
+          <div class="chk-card">
+            <div class="chk-step-head">
+              <div class="chk-step-title">
+                <span class="step-circle" id="step1Circle">1</span>
+                <span>Your details</span>
+              </div>
+            </div>
+
+            <div id="step1InputWrap">
+              <div style="font-size:0.85rem;color:#9ca3af;margin-bottom:8px;">Email address</div>
+              <div class="email-box">
+                <span>✉️</span>
+                <input type="email" id="chkEmailInput" placeholder="you@example.com" />
+                <button class="email-continue-btn" onclick="confirmCheckoutEmail()">Continue to payment</button>
+              </div>
+              <div class="email-error" id="chkEmailError">Invalid email — must contain .com</div>
+              <div style="font-size:0.8rem;color:#888888;margin-top:8px;">Your codes and receipt are sent here.</div>
+            </div>
+
+            <div id="step1DoneWrap" style="display:none;justify-content:space-between;align-items:center;">
+              <div style="font-size:0.9rem;color:#d4d4d4;">Codes and receipt go to <strong id="chkSavedEmail"></strong></div>
+              <button class="back-btn" style="margin:0;" onclick="editCheckoutEmail()">Change</button>
+            </div>
+          </div>
+
+          <div class="chk-card">
+            <div class="chk-step-head">
+              <div class="chk-step-title">
+                <span class="step-circle">2</span>
+                <div>
+                  <div>Payment</div>
+                  <div style="font-size:0.8rem;font-weight:500;color:#9ca3af;" id="step2Subtitle">Choose how you'd like to pay</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="step2Locked" style="font-size:0.88rem;color:#888888;padding-top:6px;">
+              🔒 Add your details first to choose a payment method.
+            </div>
+
+            <div id="step2Options" style="display:none;">
+              <div style="font-size:0.82rem;color:#9ca3af;margin-top:8px;">Crypto</div>
+              <div class="pay-methods-row">
+                <button class="method-tile active" onclick="selectPayMethod(this, 'Crypto Express')">
+                  <div>
+                    <div style="font-weight:700;font-size:0.92rem;">Crypto Express</div>
+                    <div style="font-size:0.78rem;color:#9ca3af;">Lightning • USDT • USDC</div>
+                  </div>
+                  <div class="coin-pills">
+                    <span class="coin-dot" style="background:#8b5cf6;">⚡</span>
+                    <span class="coin-dot" style="background:#26a17b;">₮</span>
+                    <span class="coin-dot" style="background:#2775ca;">$</span>
+                  </div>
+                </button>
+                <button class="method-tile" onclick="selectPayMethod(this, 'On-Chain')">
+                  <div>
+                    <div style="font-weight:700;font-size:0.92rem;">On-Chain</div>
+                    <div style="font-size:0.78rem;color:#9ca3af;">200+ coins incl. Litecoin</div>
+                  </div>
+                  <div class="coin-pills">
+                    <span class="coin-dot" style="background:#f7931a;">₿</span>
+                    <span class="coin-dot" style="background:#345d9d;">Ł</span>
+                    <span class="coin-dot" style="background:#26a17b;">₮</span>
+                  </div>
+                </button>
+              </div>
+
+              <div style="font-size:0.82rem;color:#9ca3af;">Exchange pay</div>
+              <div class="exchanges-grid">
+                <button class="ex-tile" onclick="selectPayMethod(this, 'Gate Pay')">Gate Pay</button>
+                <button class="ex-tile" onclick="selectPayMethod(this, 'Bybit Pay')">Bybit Pay</button>
+                <button class="ex-tile" onclick="selectPayMethod(this, 'Binance Pay')">Binance Pay</button>
+                <button class="ex-tile" onclick="selectPayMethod(this, 'Bitget')">Bitget</button>
+                <button class="ex-tile" onclick="selectPayMethod(this, 'OKX Pay')">OKX Pay</button>
+                <button class="ex-tile" onclick="selectPayMethod(this, 'Crypto.com')">Crypto.com</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chk-summary">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <strong style="font-size:1.05rem;">Order summary</strong>
+            <button class="text-link" onclick="openCart()">Edit cart</button>
+          </div>
+          <div id="chkItemsList"></div>
+          <div style="display:flex;justify-content:space-between;padding:12px 0;color:#a3a3a3;font-size:0.9rem;">
+            <span>Subtotal</span>
+            <span id="chkSubtotal">$0.00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:8px;border-top:1px solid #2c2c2c;">
+            <span style="font-weight:700;">Amount due</span>
+            <span style="font-size:1.75rem;font-weight:800;" id="chkDue">$0.00</span>
+          </div>
+          <div style="text-align:right;font-size:0.76rem;color:#888888;margin-top:2px;">Fees range from 0% to 1% depending on method</div>
+          <button class="chk-pay-btn" id="chkPayBtn" disabled onclick="startPaymentCreation()">🔒 Pay $0.00</button>
+          <div id="chkPayHint" style="text-align:center;font-size:0.78rem;color:#9ca3af;margin-top:8px;">Add your details to continue</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="awaitingView" style="display:none;">
+    <div class="container chk-container">
+      <div style="font-size:0.82rem;color:#9ca3af;margin-bottom:6px;" id="awOrderMeta">Order #ES/ORDER</div>
+      <div class="chk-header">
+        <div>
+          <h1>⏳ Awaiting payment</h1>
+          <p style="color:#a3a3a3;font-size:0.92rem;margin-top:6px;">Complete your payment to process this order. We'll deliver your items once payment is confirmed.</p>
+        </div>
+        <button class="pdp-buy-btn" style="width:auto;padding:12px 22px;" onclick="openCoinSelector()">Complete payment →</button>
+      </div>
+
+      <div class="timeline-bar">
+        <div style="color:#4ade80;font-weight:700;font-size:0.9rem;">✓ Order placed</div>
+        <div style="color:#facc15;font-weight:700;font-size:0.9rem;">● Payment confirmed <span style="display:block;font-size:0.78rem;font-weight:400;color:#9ca3af;">Waiting for payment confirmation</span></div>
+        <div style="color:#737373;font-weight:700;font-size:0.9rem;">○ Delivered <span style="display:block;font-size:0.78rem;font-weight:400;">Items will be delivered shortly</span></div>
+      </div>
+
+      <div class="chk-grid">
+        <div class="chk-card">
+          <h3 style="margin-bottom:10px;">Order items</h3>
+          <div id="awItemsList"></div>
+        </div>
+
+        <div class="chk-summary">
+          <h3 style="margin-bottom:14px;">Order summary</h3>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:#9ca3af;margin-bottom:8px;"><span>Order ID</span><strong style="color:#fff;" id="awOrderId"></strong></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:#9ca3af;margin-bottom:8px;"><span>Payment</span><span style="color:#facc15;font-weight:700;">Pending</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:#9ca3af;margin-bottom:8px;"><span>Payment method</span><span style="color:#fff;" id="awMethod"></span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:#9ca3af;margin-bottom:8px;"><span>Subtotal</span><span style="color:#fff;" id="awSubtotal"></span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:#9ca3af;margin-bottom:14px;"><span>Payment fees</span><span style="color:#fff;" id="awFee"></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1px solid #2c2c2c;">
+            <span style="font-weight:700;">Amount due</span>
+            <span style="font-size:1.75rem;font-weight:800;" id="awTotal"></span>
+          </div>
+          <button class="pdp-cart-btn" style="margin-top:16px;" onclick="showStoreHome()">Continue shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="coinSelectModal" onclick="if(event.target===this) closeCoinSelector()">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:0.8rem;color:#9ca3af;">Amount to be paid</div>
+          <h3 style="font-size:1.5rem;" id="coinModalAmount">0.17 USD</h3>
+        </div>
+        <button class="close-btn" onclick="closeCoinSelector()">×</button>
+      </div>
+      <div style="font-size:0.92rem;font-weight:700;color:#d4d4d4;">Select a cryptocurrency</div>
+      <div class="coin-select-list">
+        <button class="coin-row-btn" onclick="chooseCoin('USDC', 'USDC (Circle)')"><span>🔵 USDC (Circle)</span><span>›</span></button>
+        <button class="coin-row-btn" onclick="chooseCoin('USDT', 'USDT (Tether)')"><span>🟢 USDT (Tether)</span><span>›</span></button>
+        <button class="coin-row-btn" onclick="chooseCoin('BTC', 'BTC (Bitcoin)')"><span>🟠 BTC (Bitcoin)</span><span>›</span></button>
+        <button class="coin-row-btn" onclick="chooseCoin('ETH', 'ETH (Ether)')"><span>🟣 ETH (Ether)</span><span>›</span></button>
+        <button class="coin-row-btn" onclick="chooseCoin('PYUSD', 'PYUSD (PayPal USD)')"><span>🔷 PYUSD (PayPal USD)</span><span>›</span></button>
+        <button class="coin-row-btn" onclick="chooseCoin('LTC', 'LTC (Litecoin)')"><span>⚪ LTC (Litecoin)</span><span>›</span></button>
+      </div>
+      <div id="selectedWalletArea" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid #333;">
+        <div style="font-size:0.85rem;font-weight:700;color:#ffffff;" id="selectedCoinTitle"></div>
+        <div class="wallet-box" id="selectedWalletAddr"></div>
+        <button class="primary-btn" style="margin-top:10px;" onclick="copyWalletAddr()">Copy Wallet Address</button>
       </div>
     </div>
   </div>
@@ -174,6 +338,8 @@
     </div>
   </div>
 
-  <script src="products.js?v=15"></script><script src="script.js?v=15"></script>
+  <script src="products.js?v=20"></script>
+  <script src="script.js?v=20"></script>
+  <script src="checkout.js?v=20"></script>
 </body>
 </html>

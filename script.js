@@ -35,7 +35,7 @@ function handleSearch() {
 }
 
 function showStoreHome() {
-  document.getElementById("productView").style.display = "none";
+  document.getElementById("productView").style.display = "none"; document.getElementById("checkoutView").style.display = "none"; document.getElementById("awaitingView").style.display = "none";
   document.getElementById("homeView").style.display = "block";
   window.scrollTo(0, 0);
 }
