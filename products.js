@@ -166,5 +166,27 @@ window.products = new Array(
     cat: "gaming",
     tag: "recent"
   }
+,
+  {
+    id: 9,
+    name: "Fortnite V-Bucks",
+    fullTitle: "Fortnite V-Bucks Global",
+    sub: "50 - 10,000 V-Bucks",
+    range: "$0.99 - $69.99",
+    rating: "5 ★",
+    options: new Array(
+      { label: "50 V-Bucks", price: 0.99 },
+      { label: "100 V-Bucks", price: 1.99 },
+      { label: "1,000 V-Bucks", price: 8.99 },
+      { label: "5,000 V-Bucks", price: 36.99 },
+      { label: "10,000 V-Bucks", price: 69.99 }
+    ),
+    about: "Top up your Fortnite V-Bucks balance instantly to purchase Battle Passes, Outfits, Pickaxes, Wraps, and Emotes in the Item Shop.",
+    redeem: "Sign in at https://fortnite.com -> Enter your 16-digit PIN from email -> Select your platform and click Confirm.",
+    terms: "Global V-Bucks digital code. Non-refundable once delivered.",
+    bg: "#1d4ed8",
+    html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;"><img src="fortnight.png" alt="Fortnite V-Bucks" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>`,
+    cat: "gaming",
+    tag: "recent"
+  }
 );
-
