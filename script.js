@@ -90,7 +90,7 @@ const products = new Array(
     amounts: Array.of(29.99),
     bg: "#16a34a",
     html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
-      <img src="minecraft.jpg" alt="Minecraft Java & Bedrock" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <img src="minecraft.png" alt="Minecraft Java & Bedrock" style="width:100%;height:100%;object-fit:cover;display:block;" />
     </div>`,
     cat: "gaming",
     tag: "recent"
@@ -104,7 +104,7 @@ const products = new Array(
     amounts: new Array(69.99, 89.99, 109.99),
     bg: "#1e0b36",
     html: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:12px;">
-      <img src="gta6.jpg" alt="GTA VI" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      <img src="gta6.png" alt="GTA VI" style="width:100%;height:100%;object-fit:cover;display:block;" />
       <span style="position:absolute;top:10px;left:10px;background:#064e3b;color:#ecfdf5;font-size:0.72rem;font-weight:700;padding:4px 10px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,0.45);">Featured</span>
     </div>`,
     cat: "gaming",
