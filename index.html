@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="style.css?v=27" />
   <link rel="stylesheet" href="pdp.css?v=27" />
   <link rel="stylesheet" href="checkout.css?v=27" />
-  <link rel="stylesheet" href="login.css?v=28" />
+  <link rel="stylesheet" href="login.css?v=27" />
 </head>
 <body>
 
@@ -355,23 +355,16 @@
           <div class="brand-main">EXTRASTOCK</div>
         </div>
       </div>
-      <div class="login-title">Sign in to ExtraStock</div>
-      <div class="login-sub">Enter your email, Discord username, and 6-digit verification code</div>
-
-      <form class="safe-login-form" onsubmit="handleSafeLogin(event)">
-        <input type="email" id="loginEmail" class="safe-login-input" placeholder="Email address" required />
-        <input type="text" id="loginDiscord" class="safe-login-input" placeholder="Discord username (e.g. alex#0001)" required />
-        <input type="text" id="loginOtp" class="safe-login-input" placeholder="6-digit verification code" maxlength="6" pattern="[0-9]{6}" required />
-        <button type="submit" class="pdp-buy-btn" style="margin-top:4px;">Verify &amp; Continue →</button>
-      </form>
-
+      <div class="login-title">Enter your 12-digit access code</div>
+      <div class="login-sub">Sign in to add items to your cart or complete your purchase</div>
+      <div class="pin-grid" id="pinGrid"></div>
       <div class="login-error" id="loginError"></div>
       <div class="login-actions-row">
-        <button class="login-circle-btn" onclick="alert('Request a 6-digit verification code from our Discord bot and enter it above.')">
+        <button class="login-circle-btn" onclick="alert('Enter 12 words (up to 8 letters each) to unlock your ExtraStock session.')">
           <div class="login-circle-icon">?</div>
           <span>Help</span>
         </button>
-        <button class="login-circle-btn" onclick="closeLoginWithAnimation()">
+        <button class="login-circle-btn" onclick="showStoreHome()">
           <div class="login-circle-icon">⏻</div>
           <span>Quit</span>
         </button>
@@ -382,6 +375,6 @@
   <script src="products.js?v=27"></script>
   <script src="script.js?v=27"></script>
   <script src="checkout.js?v=27"></script>
-  <script src="login.js?v=28"></script>
+  <script src="login.js?v=27"></script>
 </body>
 </html>
